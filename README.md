@@ -1,72 +1,165 @@
-# ia-rutas
+# RutaLab
 
-Demo de generador de rutas en moto con experiencia tipo IA, backend en Node.js y frontend web listo para portfolio.
+Portfolio project focused on a route-generation experience for motorcycle trips, built as a small full-stack product with a browser UI, a structured backend API, and local persistence.
 
-## Que incluye
+The project is designed to look and feel like an AI-powered feature, while also being fully usable in a free demo mode without depending on paid API quota.
 
-- interfaz web servida desde `http://localhost:3001`
-- generacion de rutas con prompt libre
-- modo demo gratuito sin depender de OpenAI
-- guardado local en `data/routes.json`
-- API REST sencilla para generar y guardar rutas
+## What this project is
 
-## Endpoints
+RutaLab is a mini product concept where a user describes the kind of ride they want and receives a structured route proposal with:
 
-- `GET /` muestra la interfaz web
-- `GET /health` comprueba que el servidor esta vivo
-- `GET /api/routes` lista las rutas guardadas
-- `POST /api/routes` guarda una ruta
-- `POST /api/routes/generate` genera una ruta estructurada
+- title
+- short description
+- estimated duration
+- difficulty
+- key stops
+- practical tips
 
-## Modo demo gratuito
+The app also allows saving generated routes locally, making the experience feel closer to a real MVP than a one-off prompt demo.
 
-El proyecto viene configurado con `ROUTE_PROVIDER=demo`.
+## Why this project is valuable
 
-En ese modo:
+This project demonstrates product thinking and full-stack implementation, not just API consumption.
 
-- no necesitas cuota ni credito de API
-- el backend genera rutas localmente a partir del prompt
-- puedes ensenarlo en entrevistas o en GitHub sin coste
+It shows:
 
-Si algun dia quieres activar OpenAI real, cambia `ROUTE_PROVIDER=openai` y configura `OPENAI_API_KEY`.
+- backend API design with Express
+- structured response modeling
+- clean separation between controllers, services, routes, and config
+- local persistence with JSON storage
+- frontend integration with asynchronous state and UI feedback
+- graceful fallback design through a free demo mode
 
-## Como arrancarlo
+## Main features
 
-1. Copia `.env.example` a `.env`
-2. Deja `ROUTE_PROVIDER=demo`
-3. Ejecuta `npm start`
-4. Abre `http://localhost:3001`
+- Route generation from natural-language prompts
+- Clean browser UI served directly by the backend
+- Free demo mode with realistic local route generation
+- Optional architecture ready for OpenAI integration later
+- Route saving and listing from local storage
+- Health check endpoint for quick validation
 
-## Prompt de ejemplo
+## Tech stack
 
-`Ruta en moto por Asturias con curvas, miradores y parada para comer`
+- Node.js
+- Express
+- JavaScript ES Modules
+- HTML, CSS and vanilla JavaScript for the frontend
+- Local JSON persistence
+- OpenAI-ready backend structure
 
-## Estructura
+## Demo mode
 
-- `public/` contiene la interfaz web
-- `src/` contiene la API y la logica del backend
-- `data/routes.json` guarda las rutas persistidas localmente
+By default, the project runs with:
 
-## Como venderlo en CV
-
-Puedes describirlo asi:
-
-`MVP de generador de rutas en moto con arquitectura full-stack, salida estructurada tipo IA, persistencia local y modo demo listo para portfolio.`
-
-## Subirlo a GitHub
-
-Si todavia no has creado el repo local, puedes hacerlo asi:
-
-```bash
-cd /c/Users/Usuario/ia-rutas
-git init -b main
-git add .
-git commit -m "Initial portfolio demo"
+```env
+ROUTE_PROVIDER=demo
 ```
 
-Despues crea un repositorio vacio en GitHub y conecta el remoto:
+That means:
+
+- no API quota is required
+- no payment is required
+- the app is fully usable for interviews, portfolio demos, and GitHub presentation
+
+The backend generates credible route suggestions locally based on the user prompt, so the product flow can be showcased end to end at zero cost.
+
+If needed in the future, the same structure can be switched to real API generation by changing the provider and configuring an API key.
+
+## Product flow
+
+1. The user writes a prompt such as:
+
+   `Ruta en moto por Asturias con curvas, miradores y parada para comer`
+
+2. The frontend sends the prompt to:
+
+   `POST /api/routes/generate`
+
+3. The backend returns a structured route object
+
+4. The user can save the result through:
+
+   `POST /api/routes`
+
+5. Saved routes are listed from:
+
+   `GET /api/routes`
+
+## API endpoints
+
+- `GET /` serves the web interface
+- `GET /health` returns a basic status response
+- `GET /api/routes` returns saved routes
+- `POST /api/routes` stores a generated route
+- `POST /api/routes/generate` generates a route proposal
+
+## Project structure
+
+- `public/` frontend files and browser UI
+- `src/app.js` Express app configuration
+- `src/controllers/` request handling
+- `src/routes/` API routing
+- `src/services/` route generation and storage logic
+- `src/config/` environment configuration
+- `data/routes.json` local persistence
+
+## Running locally
+
+1. Clone the repository
+2. Create a local environment file:
 
 ```bash
-git remote add origin https://github.com/TU_USUARIO/ia-rutas.git
-git push -u origin main
+cp .env.example .env
 ```
+
+3. Keep demo mode enabled in `.env`:
+
+```env
+ROUTE_PROVIDER=demo
+PORT=3001
+```
+
+4. Start the app:
+
+```bash
+npm install
+npm start
+```
+
+5. Open:
+
+```text
+http://localhost:3001
+```
+
+## Example prompt
+
+```text
+Ruta en moto por Pirineos para un fin de semana, con curvas, pueblos bonitos y comida de montaña.
+```
+
+## Engineering decisions
+
+- The app uses a service layer so route generation can evolve independently from request handling.
+- Demo mode avoids coupling the portfolio value of the project to third-party billing.
+- Responses are kept structured to mirror how a real AI-backed product feature would work.
+- Persistence is intentionally simple, which keeps the project easy to run while still demonstrating end-to-end functionality.
+
+## Possible next steps
+
+- Add route images or map previews
+- Add filters by duration or difficulty
+- Persist data in a database instead of JSON
+- Add authentication for personal saved routes
+- Enable real OpenAI generation behind the same API contract
+
+## CV-ready summary
+
+You can describe this project like this:
+
+> Built a portfolio-ready full-stack route generator with Node.js and Express, featuring structured route generation, local persistence, and a polished browser UI, with an architecture prepared for real AI integration.
+
+## Repository note
+
+This project is intentionally demo-friendly: it is designed to be run, reviewed, and understood quickly by recruiters, collaborators, or interviewers without any paid infrastructure.
