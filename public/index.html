@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>RutaLab | Generador de rutas</title>
+    <meta
+      name="description"
+      content="Generador de rutas en moto con modo demo para portfolio."
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <div class="ambient ambient-left"></div>
+      <div class="ambient ambient-right"></div>
+
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">RutaLab Demo</p>
+          <h1>Genera rutas con aire de producto real, sin pagar API.</h1>
+          <p class="hero-text">
+            Un MVP de generador de rutas en moto con backend en Node.js,
+            persistencia local y una experiencia visual lista para portfolio.
+          </p>
+
+          <div class="hero-metrics">
+            <article>
+              <span class="metric-value">Demo</span>
+              <span class="metric-label">Modo local</span>
+            </article>
+            <article>
+              <span class="metric-value">JSON</span>
+              <span class="metric-label">Respuesta estructurada</span>
+            </article>
+            <article>
+              <span class="metric-value">Local</span>
+              <span class="metric-label">Guardado persistente</span>
+            </article>
+          </div>
+        </div>
+
+        <aside class="hero-panel">
+          <div class="road-card">
+            <p class="road-label">Prompt sugerido</p>
+            <p class="road-prompt">
+              Ruta en moto por Asturias con curvas, miradores y una parada para
+              comer.
+            </p>
+            <div class="road-tags">
+              <span>Curvas</span>
+              <span>Miradores</span>
+              <span>Fin de semana</span>
+            </div>
+          </div>
+        </aside>
+      </header>
+
+      <main class="dashboard">
+        <section class="panel panel-form">
+          <div class="panel-header">
+            <div>
+              <p class="section-kicker">Generador</p>
+              <h2>Describe la salida que te gustaría hacer</h2>
+            </div>
+            <span class="mode-pill" id="mode-pill">Modo demo</span>
+          </div>
+
+          <form id="route-form" class="generator-form">
+            <label class="field-label" for="prompt">
+              Prompt
+            </label>
+            <textarea
+              id="prompt"
+              name="prompt"
+              rows="5"
+              placeholder="Ej: ruta en moto por Pirineos para un fin de semana, con curvas, pueblos bonitos y comida de montaña."
+            ></textarea>
+
+            <div class="suggestions">
+              <button type="button" class="suggestion-chip">
+                Galicia con carretera verde y comida tranquila
+              </button>
+              <button type="button" class="suggestion-chip">
+                Andalucia con pueblos blancos y curvas suaves
+              </button>
+              <button type="button" class="suggestion-chip">
+                Costa con miradores y tramo relajado
+              </button>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="generate-btn">
+                Generar ruta
+              </button>
+              <button
+                type="button"
+                class="btn btn-secondary"
+                id="save-btn"
+                disabled
+              >
+                Guardar ruta
+              </button>
+            </div>
+          </form>
+
+          <p id="feedback" class="feedback" aria-live="polite"></p>
+        </section>
+
+        <section class="panel panel-result">
+          <div class="panel-header">
+            <div>
+              <p class="section-kicker">Resultado</p>
+              <h2>Tu propuesta de ruta</h2>
+            </div>
+          </div>
+
+          <div id="empty-state" class="empty-state">
+            <p class="empty-title">Todavía no has generado ninguna ruta.</p>
+            <p class="empty-text">
+              Prueba con una región, el tipo de paisaje y alguna preferencia
+              como curvas, miradores o comida.
+            </p>
+          </div>
+
+          <article id="route-card" class="route-card hidden"></article>
+        </section>
+
+        <section class="panel panel-saved">
+          <div class="panel-header">
+            <div>
+              <p class="section-kicker">Historial</p>
+              <h2>Rutas guardadas</h2>
+            </div>
+          </div>
+
+          <div id="saved-routes" class="saved-routes"></div>
+        </section>
+      </main>
+    </div>
+
+    <template id="saved-route-template">
+      <article class="saved-route-item">
+        <div>
+          <p class="saved-route-title"></p>
+          <p class="saved-route-meta"></p>
+        </div>
+        <span class="saved-route-badge"></span>
+      </article>
+    </template>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
